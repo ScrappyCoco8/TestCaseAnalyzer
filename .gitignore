@@ -1,0 +1,14 @@
+# Virtuelle Umgebung
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# PyCharm
+.idea/
+
+# Sonstiges
+.env
+.DS_Store
