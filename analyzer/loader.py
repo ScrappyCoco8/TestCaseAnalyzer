@@ -1,6 +1,11 @@
 import pandas as pd
 import os
 
+"""Loader for testcase data. Loads a .csv and creates a signal dataframe. 
+Also adds a cache file for fast loading"""
+
+
+
 TIME_COLUMN = "Time"
 IGNORED_COLUMNS = ["Index"]
 CACHE_DIR = "cache"
@@ -22,10 +27,12 @@ def read_csv(path):
         signals[name] = get_signal(df, name)
     return signals
 
+
 def cache_path_for(path):
     """cache/testcase1.pkl for TestCaseData/testcase1.csv"""
     name = os.path.splitext(os.path.basename(path))[0]
     return os.path.join(CACHE_DIR, name + ".pkl")
+
 
 def load_recording(path):
     """Load a recording, from the cache if it is up to date, otherwise from the CSV."""
