@@ -1,9 +1,8 @@
-import pandas as pd
-import os
-
-"""Loader for testcase data. Loads a .csv and creates a signal dataframe. 
+"""Loader for testcase data. Loads a .csv and creates a signal dataframe.
 Also adds a cache file for fast loading"""
 
+import pandas as pd
+import os
 
 
 TIME_COLUMN = "Time"
