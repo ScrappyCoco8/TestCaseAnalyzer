@@ -1,7 +1,7 @@
 import pandas as pd
 
 def load_setpoints(path):
-    """Read the setpoint table: one row per combination, e.g. AB, EF, I, B, Soll."""
+    """Read the setpoint table: one row per combination, e.g. AB, EF, I, B, Setpoint."""
     return pd.read_csv(path, encoding="utf-8-sig")
 
 
