@@ -12,4 +12,4 @@ def lookup_setpoint(table, values, value_column="Setpoint"):
         match = match[match[name] == value]
     if len(match) == 0:
         return None
-    return match[value_column].iloc[0]
+    return match[value_column].iloc[0]
