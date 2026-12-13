@@ -5,10 +5,11 @@ import time
 from analyzer.checker import Checker
 from analyzer.loader import load_recording
 from analyzer.report import summary_text, write_reports
-from testcases import setpoint_test
+from testcases import tc000_motor_ctrl
+
 
 if __name__ == "__main__":
-    testcase, testcase_name = setpoint_test, "setpoint_test"
+    testcase, testcase_name = tc000_motor_ctrl, "MotorCtrl-Test"
     csv_path = sys.argv[1] if len(sys.argv) > 1 else testcase.DEFAULT_CSV    # python main.py <file.csv>
 
     t0 = time.perf_counter()

@@ -138,9 +138,10 @@ def make_plots(check):
 
     plots = {"custom": []}
     for title, names, t0, t1 in check.plots:
-        if names:
-            plots["custom"].append((title, plot_png(check.signals, names, start if t0 is None else t0,
-                                                    end if t1 is None else t1, title)))
+        if names:     # None or a time outside the recording = start / end of the recording
+            t0 = start if t0 is None else max(t0, start)
+            t1 = end if t1 is None else min(t1, end)
+            plots["custom"].append((title, plot_png(check.signals, names, t0, t1, title)))
     for i, r in enumerate(check.results):
         names = [n for n in r.signals if n in check.signals]
         if r.n_failed and r.zoom and names:
